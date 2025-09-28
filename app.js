@@ -22,6 +22,7 @@ const avatarProxy = require("./controllers/avatarProxy.controller");
 const authRoutes = require("./routes/auth.route");
 const userRoutes = require("./routes/user.route");
 const uploadRoutes = require("./routes/upload.route");
+const contactRoutes = require("./routes/contact.route");
 
 const app = express();
 
@@ -46,6 +47,7 @@ app.get("/", (req, res) => {
 app.use("/auth", authRoutes);
 app.use("/users", userRoutes);
 app.use("/uploads", uploadRoutes);
+app.use("/contacts", contactRoutes);
 
 app.get("/avatar-proxy", avatarProxy);
 
