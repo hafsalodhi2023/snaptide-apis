@@ -23,6 +23,9 @@ const register = async (req, res) => {
     });
   } catch (e) {
     debug(e);
+    if (e.name === "ValidationError") {
+      return res.status(400).json({ msg: e.message });
+    }
     res.status(500).json({ msg: "Server error" });
   }
 };

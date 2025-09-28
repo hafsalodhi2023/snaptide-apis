@@ -12,6 +12,12 @@ const userSchema = new mongoose.Schema(
       lowercase: true,
       trim: true,
       required: true,
+      validate: {
+        validator: function (v) {
+          return /^[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}$/.test(v);
+        },
+        message: (props) => `${props.value} is not a valid email!`,
+      },
     },
     password: { type: String },
     googleId: String,
