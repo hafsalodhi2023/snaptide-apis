@@ -6,6 +6,6 @@ const createContact = require("../controllers/contacts/contact.controller");
 const authMiddleware = require("../middlewares/auth.middleware");
 
 // Create a new contact message
-router.post("/", createContact);
+router.post("/create-contact", createContact);
 
 module.exports = router;
