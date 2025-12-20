@@ -6,7 +6,7 @@ async function validateResetToken(req, res) {
   try {
     const { userId, token } = req.body;
     if (!userId || !token) {
-      return res.status(400).json({ valid: false, msg: "Missing params" });
+      return res.status(400).json({ valid: false, message: "Missing params" });
     }
 
     const tokenHash = crypto.createHash("sha256").update(token).digest("hex");
@@ -15,20 +15,22 @@ async function validateResetToken(req, res) {
     if (!record) {
       return res
         .status(400)
-        .json({ valid: false, msg: "Invalid or expired token" });
+        .json({ valid: false, message: "Invalid or expired token" });
     }
 
     if (record.used) {
-      return res.status(400).json({ valid: false, msg: "Token already used" });
+      return res
+        .status(400)
+        .json({ valid: false, message: "Token already used" });
     }
 
     if (record.expiresAt.getTime() < Date.now()) {
-      return res.status(400).json({ valid: false, msg: "Token expired" });
+      return res.status(400).json({ valid: false, message: "Token expired" });
     }
 
     return res.status(200).json({ valid: true });
   } catch (err) {
-    return res.status(500).json({ valid: false, msg: "Server error" });
+    return res.status(500).json({ valid: false, message: "Server error" });
   }
 }
 

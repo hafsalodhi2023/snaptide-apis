@@ -15,7 +15,7 @@ const createContact = async (req, res) => {
     if (!user) {
       return res
         .status(400)
-        .json({ register: false, msg: "Please register first" });
+        .json({ register: false, message: "Please register first" });
     }
 
     const newContact = new Contact({ name, email, subject, message });
@@ -44,10 +44,10 @@ const createContact = async (req, res) => {
 
     return res
       .status(201)
-      .json({ register: true, msg: "Message sent successfully" });
+      .json({ register: true, message: "Message sent successfully" });
   } catch (e) {
     debug(e);
-    res.status(500).json({ msg: "Server error" });
+    res.status(500).json({ message: "Server error" });
   }
 };
 

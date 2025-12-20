@@ -9,12 +9,14 @@ const updateProfile = async (req, res) => {
   try {
     const token = req.cookies.accessToken;
     if (!token) {
-      return res.status(401).json({ msg: "No token, authorization denied" });
+      return res
+        .status(401)
+        .json({ message: "No token, authorization denied" });
     }
 
     const decoded = verifyAccessToken(token);
     if (!decoded) {
-      return res.status(401).json({ msg: "Token is not valid" });
+      return res.status(401).json({ message: "Token is not valid" });
     }
 
     const userId = decoded.id;
@@ -30,12 +32,12 @@ const updateProfile = async (req, res) => {
       new: true,
     }).select("-password -__v -createdAt -updatedAt -isVerified -googleId");
     if (!user) {
-      return res.status(404).json({ msg: "User not found" });
+      return res.status(404).json({ message: "User not found" });
     }
-    res.json({ msg: "Profile updated successfully", user });
+    res.json({ message: "Profile updated successfully", user });
   } catch (error) {
     debug("Error updating profile:", error);
-    res.status(500).json({ msg: "Server error" });
+    res.status(500).json({ message: "Server error" });
   }
 };
 

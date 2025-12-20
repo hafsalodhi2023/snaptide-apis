@@ -16,15 +16,20 @@ const login = (req, res, next) => {
     "local",
     { session: false },
     async (err, user, info) => {
-      if (err)
-        return res
-          .status(500)
-          .json({ msg: "Authentication error", isVerified: user.isVerified });
-      if (!user)
-        return res.status(401).json({
-          msg: info?.msg || "Invalid credentials",
-          isVerified: user.isVerified,
+      if (err) {
+        return res.status(500).json({
+          message: "Authentication error",
+          isVerified: false,
         });
+      }
+
+      if (!user) {
+        console.log(info);
+        return res.status(401).json({
+          message: info?.message || "Invalid credentials",
+          isVerified: false,
+        });
+      }
 
       if (!user.isVerified) {
         try {
@@ -58,12 +63,13 @@ const login = (req, res, next) => {
           const pendingToken = signPendingVerificationToken(user);
 
           return res.status(403).json({
-            msg: "Account not verified. Please verify your email to continue.",
+            message:
+              "Account not verified. Please verify your email to continue.",
             token: pendingToken,
             isVerified: user.isVerified,
           });
         } catch (e) {
-          return res.status(500).json({ msg: "Could not send OTP" });
+          return res.status(500).json({ message: "Could not send OTP" });
         }
       }
 

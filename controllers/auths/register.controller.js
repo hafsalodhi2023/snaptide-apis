@@ -9,7 +9,7 @@ const register = async (req, res) => {
   try {
     const { firstName, lastName, email, password } = req.body;
     const exists = await User.findOne({ email });
-    if (exists) return res.status(400).json({ msg: "Email already in use" });
+    if (exists) return res.status(400).json({ message: "Email already in use" });
 
     const user = await User.create({ firstName, lastName, email, password });
 
@@ -24,9 +24,9 @@ const register = async (req, res) => {
   } catch (e) {
     debug(e);
     if (e.name === "ValidationError") {
-      return res.status(400).json({ msg: e.message });
+      return res.status(400).json({ message: e.message });
     }
-    res.status(500).json({ msg: "Server error" });
+    res.status(500).json({ message: "Server error" });
   }
 };
 

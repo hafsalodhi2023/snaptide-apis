@@ -13,18 +13,18 @@ const uploadProfileImage = async (req, res) => {
     const accessToken = req.cookies.accessToken;
 
     if (!accessToken) {
-      return res.status(401).json({ msg: "Unauthorized" });
+      return res.status(401).json({ message: "Unauthorized" });
     }
 
     const decoded = verifyAccessToken(accessToken);
     const userId = decoded.id;
 
     if (!decoded) {
-      return res.status(401).json({ msg: "Unauthorized" });
+      return res.status(401).json({ message: "Unauthorized" });
     }
 
     if (!req.file) {
-      return res.status(400).json({ msg: "No file uploaded" });
+      return res.status(400).json({ message: "No file uploaded" });
     }
 
     // Compress + resize using sharp
@@ -58,15 +58,15 @@ const uploadProfileImage = async (req, res) => {
     );
 
     if (!user) {
-      return res.status(404).json({ msg: "User not found" });
+      return res.status(404).json({ message: "User not found" });
     }
 
     res
       .status(200)
-      .json({ msg: "Avatar uploaded successfully", avatar: user.avatar });
+      .json({ message: "Avatar uploaded successfully", avatar: user.avatar });
   } catch (err) {
     debug(err);
-    res.status(500).json({ msg: "Upload failed", error: err.message });
+    res.status(500).json({ message: "Upload failed", error: err.message });
   }
 };
 

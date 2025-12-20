@@ -13,12 +13,13 @@ const TOKEN_TTL_MS = 3 * 60 * 1000;
 async function requestPasswordReset(req, res) {
   try {
     const { email } = req.body;
-    if (!email) return res.status(400).json({ msg: "Email required" });
+    if (!email) return res.status(400).json({ message: "Email required" });
 
     const user = await User.findOne({ email: email });
     if (!user) {
       return res.status(200).json({
-        msg: "If an account exists, you'll receive an email with reset instructions.",
+        message:
+          "If an account exists, you'll receive an email with reset instructions.",
       });
     }
 
@@ -54,11 +55,12 @@ async function requestPasswordReset(req, res) {
     await sendEmail({ to: user.email, subject, text, html });
 
     return res.status(200).json({
-      msg: "If an account exists, you'll receive an email with reset instructions.",
+      message:
+        "If an account exists, you'll receive an email with reset instructions.",
     });
   } catch (err) {
     debug(err);
-    return res.status(500).json({ msg: "Server error" });
+    return res.status(500).json({ message: "Server error" });
   }
 }
 

@@ -13,11 +13,13 @@ passport.use(
       try {
         const user = await User.findOne({ email });
         if (!user) {
-          return done(null, false, { msg: "User not found" });
+          return done(null, false, { message: "User not found" });
         }
 
-        const ok = await user.comparePassword(password);
-        if (!ok) return done(null, false, { msg: "Invalid credentials" });
+        // If no user OR password is wrong → same message
+        if (!user || !(await user.comparePassword(password))) {
+          return done(null, false, { message: "Invalid credentials" });
+        }
 
         return done(null, user);
       } catch (error) {

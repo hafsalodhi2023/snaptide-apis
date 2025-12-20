@@ -12,34 +12,34 @@ async function resetPassword(req, res) {
     if (!userId || !token || !newPassword) {
       return res
         .status(400)
-        .json({ msg: "userId, token and newPassword required" });
+        .json({ message: "userId, token and newPassword required" });
     }
 
     // validate password rules (example)
     if (newPassword.length < 8) {
       return res
         .status(400)
-        .json({ msg: "Password must be at least 8 characters" });
+        .json({ message: "Password must be at least 8 characters" });
     }
 
     const tokenHash = crypto.createHash("sha256").update(token).digest("hex");
 
     const record = await PasswordResetToken.findOne({ userId, tokenHash });
     if (!record) {
-      return res.status(400).json({ msg: "Invalid or expired token" });
+      return res.status(400).json({ message: "Invalid or expired token" });
     }
 
     if (record.used) {
-      return res.status(400).json({ msg: "Token already used" });
+      return res.status(400).json({ message: "Token already used" });
     }
 
     if (record.expiresAt.getTime() < Date.now()) {
-      return res.status(400).json({ msg: "Token expired" });
+      return res.status(400).json({ message: "Token expired" });
     }
 
     // find user
     const user = await User.findById(userId);
-    if (!user) return res.status(404).json({ msg: "User not found" });
+    if (!user) return res.status(404).json({ message: "User not found" });
 
     user.password = newPassword;
     // if user had provider != local, we should set provider to 'local' or keep both
@@ -54,11 +54,12 @@ async function resetPassword(req, res) {
     // depend on your token flow: e.g., increment tokenVersion or remove refresh tokens from DB
 
     return res.status(200).json({
-      msg: "Password reset successful. You can now login with your new password.",
+      message:
+        "Password reset successful. You can now login with your new password.",
     });
   } catch (err) {
     debug("Error in resetPassword:", err);
-    return res.status(500).json({ msg: "Server error" });
+    return res.status(500).json({ message: "Server error" });
   }
 }
 

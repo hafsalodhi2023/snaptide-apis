@@ -11,9 +11,9 @@ async function resendOtp(req, res) {
     const payload = verifyPendingVerificationToken(token);
 
     const user = await User.findById(payload.id);
-    if (!user) return res.status(404).json({ msg: "User not found" });
+    if (!user) return res.status(404).json({ message: "User not found" });
     if (user.isVerified)
-      return res.status(400).json({ msg: "User already verified" });
+      return res.status(400).json({ message: "User already verified" });
 
     // generate OTP
     const otp = Math.floor(100000 + Math.random() * 900000).toString();
@@ -37,9 +37,11 @@ async function resendOtp(req, res) {
       html: `<p>Your OTP is <b>${otp}</b>. It will expire in 3 minutes.</p>`,
     });
 
-    return res.json({ msg: "OTP resent successfully" });
+    return res.json({ message: "OTP resent successfully" });
   } catch (err) {
-    return res.status(400).json({ msg: "Invalid or expired pending token" });
+    return res
+      .status(400)
+      .json({ message: "Invalid or expired pending token" });
   }
 }
 

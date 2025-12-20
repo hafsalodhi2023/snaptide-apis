@@ -14,9 +14,9 @@ async function verifyOtp(req, res) {
     const payload = verifyPendingVerificationToken(token);
 
     const user = await User.findById(payload.id);
-    if (!user) return res.status(404).json({ msg: "User not found" });
+    if (!user) return res.status(404).json({ message: "User not found" });
     if (user.isVerified)
-      return res.status(400).json({ msg: "User already verified" });
+      return res.status(400).json({ message: "User already verified" });
 
     const otpHash = crypto.createHash("sha256").update(otp).digest("hex");
     const record = await VerificationToken.findOne({
@@ -24,10 +24,10 @@ async function verifyOtp(req, res) {
       otpHash,
     });
 
-    if (!record) return res.status(400).json({ msg: "Invalid OTP" });
-    if (record.used) return res.status(400).json({ msg: "OTP already used" });
+    if (!record) return res.status(400).json({ message: "Invalid OTP" });
+    if (record.used) return res.status(400).json({ message: "OTP already used" });
     if (record.expiresAt < Date.now())
-      return res.status(400).json({ msg: "OTP expired" });
+      return res.status(400).json({ message: "OTP expired" });
 
     // mark OTP as used
     record.used = true;
@@ -43,7 +43,7 @@ async function verifyOtp(req, res) {
     setRefreshCookie(res, refreshToken);
 
     return res.json({
-      msg: "Account verified successfully",
+      message: "Account verified successfully",
       accessToken,
       user: {
         id: user._id,
@@ -53,7 +53,7 @@ async function verifyOtp(req, res) {
       },
     });
   } catch (err) {
-    return res.status(400).json({ msg: "Invalid or expired token" });
+    return res.status(400).json({ message: "Invalid or expired token" });
   }
 }
 

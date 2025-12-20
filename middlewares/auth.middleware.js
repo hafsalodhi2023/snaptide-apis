@@ -7,14 +7,14 @@ const auth = async (req, res, next) => {
 
     if (!token) {
       return res.status(401).json({
-        msg: "Not authorized, no token",
+        message: "Not authorized, no token",
       });
     }
 
     const payload = verifyAccessToken(token);
     if (!payload) {
       return res.status(401).json({
-        msg: "Not authorized, token failed",
+        message: "Not authorized, token failed",
       });
     }
 
@@ -23,7 +23,7 @@ const auth = async (req, res, next) => {
     next();
   } catch (error) {
     return res.status(401).json({
-      msg: "Not authorized, token failed",
+      message: "Not authorized, token failed",
     });
   }
 };
